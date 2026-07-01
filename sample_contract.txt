@@ -1,0 +1,62 @@
+SUPPLIER CONTRACT AGREEMENT
+
+Contract Number: SC-2024-001
+Date: January 15, 2024
+
+SUPPLIER INFORMATION:
+Company Name: Office Supplies Inc.
+Address: 123 Business Park, Sydney NSW 2000
+Contact: John Smith
+Email: john.smith@officesupplies.com
+Phone: +61 2 9876 5432
+
+BUYER INFORMATION:
+Company Name: ABC Corporation
+Address: 456 Corporate Drive, Sydney NSW 2001
+
+ITEM DETAILS:
+
+1. OFFICE CHAIRS - ERGONOMIC EXECUTIVE
+   Item Code: OC-ERG-001
+   Description: High-back ergonomic office chair with lumbar support, adjustable armrests, and breathable mesh back
+   Unit of Measure: Each (EA)
+   Price: $450.00 AUD per unit
+   Lead Time: 5-7 business days
+   Minimum Order Quantity: 10 units
+   
+2. STANDING DESKS - ELECTRIC ADJUSTABLE
+   Item Code: SD-ELEC-002
+   Description: Electric height-adjustable standing desk, 1800mm x 800mm, with memory presets
+   Unit of Measure: Each (EA)
+   Price: $850.00 AUD per unit
+   Lead Time: 10-14 business days
+   Minimum Order Quantity: 5 units
+
+3. LAPTOP COMPUTERS - BUSINESS SERIES
+   Item Code: LT-BUS-003
+   Description: Business laptop, Intel Core i7, 16GB RAM, 512GB SSD, 14" display
+   Unit of Measure: Each (EA)
+   Price: $1,450.00 AUD per unit
+   Lead Time: 7-10 business days
+   Minimum Order Quantity: 1 unit
+
+PAYMENT TERMS:
+- Net 30 days from invoice date
+- Early payment discount: 2% if paid within 10 days
+
+DELIVERY TERMS:
+- Free delivery for orders over $5,000
+- Standard delivery fee: $150 for orders under $5,000
+- Delivery to Sydney metro area
+
+WARRANTY:
+- Office Chairs: 5 years manufacturer warranty
+- Standing Desks: 3 years manufacturer warranty
+- Laptops: 1 year manufacturer warranty with optional extended warranty available
+
+CONTRACT VALIDITY:
+This contract is valid from January 15, 2024 to December 31, 2024
+
+AUTHORIZED SIGNATURES:
+Supplier: _____________________ Date: _____
+Buyer: _______________________ Date: _____
