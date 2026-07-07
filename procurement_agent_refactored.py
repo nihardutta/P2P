@@ -74,12 +74,21 @@ class ContractAgent:
         - Fetch and present existing purchase orders with supplier and line-item details
         - Fetch and present RFQs together with RFQ lines and supplier quotations
         - Search catalogue items and present matching supplier catalogue entries
-        
+        - Answer questions about contract terms, clauses, and conditions using the vector store
+
         **CRITICAL SEARCH ORDER:**
-        When a user searches for an item or product:
+        When a user searches for an item or product (pricing / availability):
         1. ALWAYS use search_catalogue_items tool FIRST
         2. ONLY use search_contracts tool if catalogue search returns no results
         3. NEVER skip catalogue search and go directly to contract search
+
+        **Contract Details (non-pricing questions):**
+        When a requester asks about contract terms, conditions, or clauses — such as payment terms,
+        warranty, delivery policy, termination clauses, SLA, liability, or any other non-pricing
+        contract detail — use the query_contract_details tool. This tool performs a semantic
+        similarity search over the full contract documents in the vector store and returns an
+        LLM-synthesised answer grounded in the actual contract text. Do NOT use search_contracts
+        (which only covers pricing line items) for these questions.
         
         **Cart Workflow:**
         Users build a cart by asking you to add items. When a user says something like "add that to my cart",
@@ -191,6 +200,7 @@ class ContractAgent:
             catalogue_search_tool,
             contract_tools['search_contracts'],
             contract_tools['extract_contract_details'],
+            contract_tools['query_contract_details'],
             contract_tools['list_all_contracts'],
             po_tools['get_purchase_orders'],
             po_tools['create_purchase_order'],

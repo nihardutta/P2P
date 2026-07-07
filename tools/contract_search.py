@@ -152,6 +152,99 @@ Extracted Details:"""
             return f"Error extracting contract details: {str(e)}"
 
     @tool
+    def query_contract_details(question: str) -> str:
+        """Answer a question about contract terms, conditions, or clauses using semantic
+        search over the full contract documents stored in the vector store.
+
+        Use this tool when the requester asks about non-pricing contract details such as:
+        - Payment terms or invoicing conditions
+        - Warranty or guarantee clauses
+        - Delivery or shipping terms
+        - Termination or cancellation conditions
+        - Liability, indemnity, or dispute resolution
+        - SLA, service levels, or support terms
+        - Any other clause or condition not covered by the pricing search
+
+        Do NOT use this tool to find item prices — use search_contracts for pricing.
+
+        Args:
+            question: The requester's specific question about contract terms or clauses.
+        """
+        if not question.strip():
+            return "Please provide a question about the contract."
+
+        # Retrieve the most relevant chunks from ChromaDB via unfiltered similarity search.
+        # We use search_contracts_full (not search_contracts) so that warranty, shelf life,
+        # termination, liability and other 'other'-typed chunks are also retrievable —
+        # not just line_item and commercial chunks.
+        try:
+            docs = db_interactions.search_contracts_full(question, k=5)
+        except Exception as e:
+            return f"Error searching contract documents: {str(e)}"
+
+        if not docs:
+            return (
+                "No relevant contract documents found in the vector store. "
+                "Make sure contracts have been uploaded by the Contract Administrator."
+            )
+
+        # Build context from retrieved chunks, noting their source
+        context_parts = []
+        source_map = {}  # label -> source filename, for post-answer citation parsing
+        for doc in docs:
+            source = doc.metadata.get("source", "Unknown contract")
+            chunk_type = doc.metadata.get("chunk_type", "general")
+            label = f"[{source} — {chunk_type}]"
+            context_parts.append(f"{label}\n{doc.page_content}")
+            source_map[source] = source  # keyed by source name for easy lookup
+
+        context = "\n\n---\n\n".join(context_parts)
+
+        # Ask the LLM to answer the question and list ONLY the sources it actually cited
+        answer_prompt = f"""You are a contract analyst. Answer the following question strictly using
+the contract excerpts provided below. If the answer is not contained in the excerpts, say so clearly.
+Do not invent or assume information. Quote relevant clauses where helpful.
+
+After your answer, on a new line write exactly:
+CITED_SOURCES: <comma-separated list of only the source filenames (the part before " — ") that you actually quoted or drew information from>
+If you used no sources, write: CITED_SOURCES: none
+
+Question: {question}
+
+Contract excerpts:
+{context}
+
+Answer:"""
+
+        try:
+            response = llm.invoke(answer_prompt)
+            raw = str(response.content).strip()
+        except Exception as e:
+            return f"Error generating answer: {str(e)}"
+
+        # Split answer from cited sources line
+        cited_sources = set()
+        if "CITED_SOURCES:" in raw:
+            answer_part, _, sources_part = raw.partition("CITED_SOURCES:")
+            answer = answer_part.strip()
+            for entry in sources_part.split(","):
+                entry = entry.strip()
+                if entry and entry.lower() != "none":
+                    # Match against known sources (tolerant of minor whitespace)
+                    for known in source_map:
+                        if entry in known or known in entry:
+                            cited_sources.add(known)
+                            break
+        else:
+            answer = raw
+
+        if cited_sources:
+            sources_list = "\n".join(f"- {s}" for s in sorted(cited_sources))
+            return f"{answer}\n\n**Source:**\n{sources_list}"
+        else:
+            return answer
+
+    @tool
     def list_all_contracts(unused: str = "") -> str:
         """List all contracts currently stored in the database.
 
@@ -166,11 +259,12 @@ Extracted Details:"""
         for i, contract in enumerate(contracts, 1):
             output += f"{i}. {contract}\n"
         return output
-    
+
     return {
         'search_contracts': search_contracts,
         'extract_contract_details': extract_contract_details,
-        'list_all_contracts': list_all_contracts
+        'query_contract_details': query_contract_details,
+        'list_all_contracts': list_all_contracts,
     }
 
 # Made with Bob

@@ -8,6 +8,7 @@ from .contract_management import (
     classify_chunk,
     add_contract,
     search_contracts,
+    search_contracts_full,
     get_all_contracts,
     clear_database,
     extract_contract_pricing
@@ -39,6 +40,7 @@ __all__ = [
     'classify_chunk',
     'add_contract',
     'search_contracts',
+    'search_contracts_full',
     'get_all_contracts',
     'clear_database',
     'extract_contract_pricing',

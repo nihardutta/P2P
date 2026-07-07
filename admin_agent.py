@@ -18,6 +18,7 @@ from admin_tools import (
     initialize_contract_vectorstore,
     add_contract as add_contract_func,
     search_contracts as search_contracts_func,
+    search_contracts_full as search_contracts_full_func,
     get_all_contracts as get_all_contracts_func,
     clear_database as clear_database_func,
     extract_contract_pricing as extract_contract_pricing_func,
@@ -86,6 +87,22 @@ class ContractManager:
             List of relevant document chunks filtered to line items or commercial sections or product or services with pricing on it
         """
         return search_contracts_func(self.vectorstore, query, k)
+
+    def search_contracts_full(self, query: str, k: int = 5) -> List[Document]:
+        """
+        Unfiltered similarity search over ALL contract chunks (including 'other' types).
+
+        Used for non-pricing clause queries (warranty, shelf life, termination, etc.)
+        where the relevant chunk may not be classified as line_item or commercial.
+
+        Args:
+            query: The question or clause topic to search for
+            k: Number of chunks to return
+
+        Returns:
+            List of the k most semantically similar chunks regardless of chunk_type
+        """
+        return search_contracts_full_func(self.vectorstore, query, k)
     
     def get_all_contracts(self) -> List[str]:
         """

@@ -194,6 +194,29 @@ def search_contracts(vectorstore, query: str, k: int = 3) -> List[Document]:
         return []
 
 
+def search_contracts_full(vectorstore, query: str, k: int = 5) -> List[Document]:
+    """
+    Unfiltered similarity search over ALL contract chunks (line_item, commercial, and other).
+
+    Used by query_contract_details so that non-pricing clauses such as warranty,
+    shelf life, termination, liability, or any 'other'-classified chunk are also
+    retrievable.
+
+    Args:
+        vectorstore: The Chroma vectorstore instance
+        query: The question or search phrase
+        k: Number of chunks to return
+
+    Returns:
+        List of the k most semantically similar document chunks, regardless of chunk_type
+    """
+    try:
+        return vectorstore.similarity_search(query, k=k)
+    except Exception as e:
+        print(f"Error in full contract search: {str(e)}")
+        return []
+
+
 def get_all_contracts(client) -> List[str]:
     """
     Get list of all contract sources in the database.

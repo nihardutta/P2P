@@ -777,7 +777,7 @@ def _handle_supplier_quote_chat(user_input: str) -> str | None:
 
 # ─── Chat input ─────────────────────────────────────────────────────────────────
 
-user_input = st.chat_input("Type your message here...")
+user_input = st.chat_input("Just tell me what you need to purchase...")
 
 if user_input:
     st.session_state.chat_history.append(HumanMessage(content=user_input))
@@ -826,7 +826,7 @@ st.markdown("---")
 st.markdown(
     """
     <div style='text-align: center'>
-        <p>Procurement System V1.0 | Powered by Langchain & OpenAI GPT-OSS | Developed by <i>Nihar Dutta</i> | Assisted by <i>IBM BOB</i></p>
+        <p>Agentic Procurement System V1.0 | Developed by <i>Nihar Dutta</i></p>
     </div>
     """,
     unsafe_allow_html=True
